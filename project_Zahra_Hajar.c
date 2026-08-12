@@ -29,21 +29,20 @@ int main()
     float subjectAverage;
     int subjectTotal;
 
-    /* Input number of students and subjects */
     printf("Enter Number of Students: ");
     scanf("%d", &n);
 
     printf("Enter Number of Subjects: ");
     scanf("%d", &subjects);
 
-    /* Validate number of students and subjects */
+    
     if (n <= 0 || n > MAX || subjects <= 0 || subjects > MAX)
     {
         printf("\nInvalid number of students or subjects.\n");
         return 0;
     }
 
-    /* Input student information */
+ 
     for (i = 0; i < n; i++)
     {
         printf("\nStudent %d\n", i + 1);
@@ -69,7 +68,7 @@ int main()
         }
     }
 
-    /* Update marks */
+  
     printf("\nDo you want to update a student's marks?\n");
     printf("Enter 1 for Yes, 0 for No: ");
     scanf("%d", &choice);
@@ -127,7 +126,7 @@ int main()
         }
     }
 
-    /* Calculate total, average, percentage and grade */
+   
     for (i = 0; i < n; i++)
     {
         total[i] = 0;
@@ -163,7 +162,7 @@ int main()
         }
     }
 
-    /* Subject-wise statistics */
+   
     printf("\n========================================\n");
     printf("       SUBJECT PERFORMANCE\n");
     printf("========================================\n");
@@ -197,7 +196,7 @@ int main()
         printf("Average Mark : %.2f\n", subjectAverage);
     }
 
-    /* Linear Search */
+   
     printf("\n========================================\n");
     printf("          STUDENT SEARCH\n");
     printf("========================================\n");
@@ -235,39 +234,39 @@ int main()
         printf("\nRoll Number %d Not Found.\n", searchRoll);
     }
 
-    /* Bubble Sort according to total marks */
+    
     for (i = 0; i < n - 1; i++)
     {
         for (j = 0; j < n - i - 1; j++)
         {
             if (total[j] < total[j + 1])
             {
-                /* Swap roll numbers */
+               
                 tempInt = roll[j];
                 roll[j] = roll[j + 1];
                 roll[j + 1] = tempInt;
 
-                /* Swap totals */
+              
                 tempInt = total[j];
                 total[j] = total[j + 1];
                 total[j + 1] = tempInt;
 
-                /* Swap averages */
+               
                 tempFloat = average[j];
                 average[j] = average[j + 1];
                 average[j + 1] = tempFloat;
 
-                /* Swap percentages */
+               
                 tempFloat = percentage[j];
                 percentage[j] = percentage[j + 1];
                 percentage[j + 1] = tempFloat;
 
-                /* Swap grades */
+               
                 tempChar = grade[j];
                 grade[j] = grade[j + 1];
                 grade[j + 1] = tempChar;
 
-                /* Swap all subject marks */
+                
                 for (int k = 0; k < subjects; k++)
                 {
                     tempInt = marks[j * subjects + k];
@@ -281,7 +280,7 @@ int main()
         }
     }
 
-    /* Display final results and ranking */
+   
     printf("\n========================================\n");
     printf("       CLASS RANKING & RESULTS\n");
     printf("========================================\n");
@@ -304,9 +303,6 @@ int main()
         printf("Grade       : %c\n", grade[i]);
     }
 
-    printf("\n========================================\n");
-    printf("        PROJECT COMPLETED\n");
-    printf("========================================\n");
 
     return 0;
 }
